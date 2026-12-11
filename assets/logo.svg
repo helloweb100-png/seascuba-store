@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" width="240" height="180" role="img" aria-label="Sea Scuba Cozumel">
+  <defs>
+    <linearGradient id="gCielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8CC8F0"/><stop offset="1" stop-color="#4F9FE0"/></linearGradient>
+    <path id="arcTop" d="M36 86 A84 58 0 0 1 204 86"/>
+    <path id="arcBot" d="M32 98 A88 60 0 0 0 208 98"/>
+    <clipPath id="clipOv"><ellipse cx="120" cy="90" rx="103" ry="73"/></clipPath>
+  </defs>
+  <ellipse cx="120" cy="90" rx="116" ry="86" fill="none" stroke="#D9475C" stroke-width="3"/>
+  <ellipse cx="120" cy="90" rx="109" ry="79" fill="url(#gCielo)" stroke="#fff" stroke-width="6"/>
+  <g clip-path="url(#clipOv)">
+    <path d="M0 104 Q20 94 40 104 T80 104 T120 104 T160 104 T200 104 T240 104 V140 H0Z" fill="#19C9C6" opacity=".55"/>
+    <path d="M0 114 Q20 104 40 114 T80 114 T120 114 T160 114 T200 114 T240 114 V140 H0Z" fill="#19C9C6" opacity=".8"/>
+    <path d="M0 124 Q20 114 40 124 T80 124 T120 124 T160 124 T200 124 T240 124 V140 H0Z" fill="#0E8FA8"/>
+    <rect x="0" y="138" width="240" height="50" fill="#EAF7FB"/>
+    <g stroke-linecap="round" fill="none" stroke-width="4">
+      <path d="M78 126 V104 M78 112 L70 104 M78 118 L87 108" stroke="#F28A22"/>
+      <path d="M100 126 V110 M100 116 L94 110 M100 118 L107 112" stroke="#E86A9A"/>
+    </g>
+    <path d="M150 124 C148 100 160 88 152 70 C166 78 174 96 166 124Z" fill="#2FA36B"/>
+    <path d="M152 70 Q142 66 138 54 Q150 56 154 64 Q158 54 170 52 Q168 64 152 70Z" fill="#F6B93B"/>
+  </g>
+  <text font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="800" font-size="15" letter-spacing="1.4" fill="#1B2A8A"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">SEA SCUBA</textPath></text>
+  <text font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="800" font-size="11" letter-spacing="1.2" fill="#1B2A8A"><textPath href="#arcBot" startOffset="50%" text-anchor="middle">COZUMEL, MEXICO</textPath></text>
+  <g transform="translate(10 30)"><path d="M0 0V54" stroke="#6B4A2A" stroke-width="3"/><path d="M0 2h26v18H0z" fill="#D8232A"/><path d="M0 20L26 2" stroke="#fff" stroke-width="4"/></g>
+  <path d="M196 128 l30 -8 l-6 14 l8 12 l-34 4z" fill="#1C3FA8"/>
+</svg>
