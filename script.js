@@ -29,6 +29,11 @@ const WHATSAPP_NUMBER = "529878760668";
   const addMod = (name, fn) => modules.push({ name, fn, bad: false });
   const sections = () => $$("[data-zone]");
 
+  /* Idioma (ES / EN): i18n.js traduce el HTML; aquí solo lo que genera este script */
+  const T = (s) => (window.SS_I18N ? window.SS_I18N.t(s) : s);
+  const isEN = () => !!window.SS_I18N && window.SS_I18N.lang === "en";
+  const onLang = (fn) => document.addEventListener("langchange", fn);
+
   /* ------------------------------------------------------------------ WhatsApp */
   safe("whatsapp", () => {
     const num = String(WHATSAPP_NUMBER || "").replace(/\D/g, "");
@@ -37,10 +42,11 @@ const WHATSAPP_NUMBER = "529878760668";
       const s = $("#formSend"); if (s) s.hidden = true;
       return;
     }
-    $$("a[data-wa]").forEach((a) => {
+    const wire = () => $$("a[data-wa]").forEach((a) => {
       a.href = "https://wa.me/" + num + "?text=" + encodeURIComponent(a.getAttribute("data-wa"));
       a.target = "_blank"; a.rel = "noopener";
     });
+    wire(); onLang(wire);
   });
 
   /* ------------------------------------------------------------------ Cargador */
@@ -75,13 +81,14 @@ const WHATSAPP_NUMBER = "529878760668";
       menu.style.setProperty("--bx", r.left + r.width / 2 + "px");
       menu.style.setProperty("--by", r.top + r.height / 2 + "px");
       burger.setAttribute("aria-expanded", String(openIt));
-      burger.setAttribute("aria-label", openIt ? "Cerrar menú" : "Abrir menú");
+      burger.setAttribute("aria-label", T(openIt ? "Cerrar menú" : "Abrir menú"));
       menu.classList.toggle("is-open", openIt);
       menu.setAttribute("aria-hidden", String(!openIt));
       root.classList.toggle("menu-open", openIt);
       document.body.style.overflow = openIt ? "hidden" : "";
     };
     burger.addEventListener("click", () => set(burger.getAttribute("aria-expanded") !== "true"));
+    onLang(() => burger.setAttribute("aria-label", T(burger.getAttribute("aria-expanded") === "true" ? "Cerrar menú" : "Abrir menú")));
     $$("a", menu).forEach((a) => a.addEventListener("click", () => set(false)));
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.classList.contains("is-open")) { set(false); burger.focus(); } });
     mqWide.addEventListener && mqWide.addEventListener("change", () => { if (mqWide.matches) set(false); });
@@ -121,6 +128,7 @@ const WHATSAPP_NUMBER = "529878760668";
   const hdrDepth = $("#hdrDepth"), progBar = $("#progressBar");
   const navLinks = $$(".nav a");
   let lastHdr = "", lastVal = -1, lastZoneName = "";
+  onLang(() => { lastZoneName = ""; });
   addMod("chrome", () => {
     const secs = sections();
     const y40 = 40, yc = S.vh / 2;
@@ -152,7 +160,7 @@ const WHATSAPP_NUMBER = "529878760668";
       if (gVal) gVal.textContent = String(v);
       if (hdrDepth) hdrDepth.textContent = v + " m";
     }
-    let zn = zoneC === "ascenso" ? "Ascenso" : S.depth < 3 ? "Superficie" : S.depth < 10 ? "Aguas claras" : S.depth < 18 ? "Arrecife" : "Azul profundo";
+    let zn = T(zoneC === "ascenso" ? "Ascenso" : S.depth < 3 ? "Superficie" : S.depth < 10 ? "Aguas claras" : S.depth < 18 ? "Arrecife" : "Azul profundo");
     if (zn !== lastZoneName) { lastZoneName = zn; if (gZone) gZone.textContent = zn; }
     if (progBar) {
       const max = document.documentElement.scrollHeight - S.vh;
@@ -322,16 +330,22 @@ const WHATSAPP_NUMBER = "529878760668";
         parent.insertBefore(s, before); words.push(s);
       });
     };
-    Array.from(p.childNodes).forEach((n) => {
-      if (n.nodeType === 3) { const t = n.textContent; splitText(t, p, n); p.removeChild(n); }
-      else if (n.nodeName === "MARK") {
-        const t = n.textContent; n.textContent = "";
-        const start = words.length; splitText(t, n, null);
-        marks.push({ el: n, last: words.length - 1, start });
-      }
-    });
+    const build = () => {
+      words.length = 0; marks.length = 0;
+      Array.from(p.childNodes).forEach((n) => {
+        if (n.nodeType === 3) { const t = n.textContent; splitText(t, p, n); p.removeChild(n); }
+        else if (n.nodeName === "MARK") {
+          const t = n.textContent; n.textContent = "";
+          const start = words.length; splitText(t, n, null);
+          marks.push({ el: n, last: words.length - 1, start });
+        }
+      });
+    };
+    build();
     const sec = $("#historia"), odo = $("#odo"), img = $("#manifImg"), fig = $("#manifFig");
-    const n = words.length; const last = new Array(n).fill(-1);
+    let n = words.length; let last = new Array(n).fill(-1);
+    // al cambiar de idioma, i18n.js ya puso el párrafo nuevo: se vuelve a partir en palabras
+    onLang(() => { build(); n = words.length; last = new Array(n).fill(-1); });
     addMod("manifiesto", () => {
       if (!root.classList.contains("js-ready") || !sec) return;
       const r = sec.getBoundingClientRect(), top = r.top + S.lag, total = r.height - S.vh;
@@ -400,9 +414,10 @@ const WHATSAPP_NUMBER = "529878760668";
       if (idx !== lastIdx) {
         lastIdx = idx;
         cards.forEach((c2, i) => c2.classList.toggle("is-active", i === idx));
-        if (count) count.textContent = "Parada " + (idx + 1) + "/4";
+        if (count) count.textContent = T("Parada") + " " + (idx + 1) + "/4";
       }
     });
+    onLang(() => { if (count && lastIdx >= 0) count.textContent = T("Parada") + " " + (lastIdx + 1) + "/4"; });
   });
 
   /* ------------------------------------------------------------------ Lanchas (expansión) */
@@ -628,15 +643,17 @@ const WHATSAPP_NUMBER = "529878760668";
       e.preventDefault();
       const nm = nombre.value.trim();
       if (!nm) {
-        err.textContent = "Cuéntanos tu nombre para poder atenderte.";
+        err.textContent = T("Cuéntanos tu nombre para poder atenderte.");
         nombre.closest(".field").classList.add("is-invalid"); nombre.setAttribute("aria-invalid", "true"); nombre.focus(); return;
       }
-      if (!num) { if (okEl) okEl.textContent = "Por ahora escríbenos por correo: seascuba@prodigy.net.mx"; return; }
+      if (!num) { if (okEl) okEl.textContent = T("Por ahora escríbenos por correo: seascuba@prodigy.net.mx"); return; }
       const tour = $("#f-tour").value, tipo = ($("input[name=tipo]:checked", form) || {}).value || "Me da igual", msg = $("#f-msg").value.trim();
-      let fch = ""; if (fecha && fecha.value) { const [y, m, d] = fecha.value.split("-"); fch = " el " + d + "/" + m + "/" + y; }
-      const text = "Hola Sea Scuba, soy " + nm + ". Quiero reservar: " + tour + " (" + tipo + ") para " + n + " persona(s)" + fch + "." + (msg ? " " + msg : "");
+      let fch = ""; if (fecha && fecha.value) { const [y, m, d] = fecha.value.split("-"); fch = (isEN() ? " on " : " el ") + d + "/" + m + "/" + y; }
+      const text = isEN()
+        ? "Hello Sea Scuba, I'm " + nm + ". I'd like to book: " + tour + " (" + T(tipo) + ") for " + n + " person(s)" + fch + "." + (msg ? " " + msg : "")
+        : "Hola Sea Scuba, soy " + nm + ". Quiero reservar: " + tour + " (" + tipo + ") para " + n + " persona(s)" + fch + "." + (msg ? " " + msg : "");
       window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(text), "_blank", "noopener");
-      if (okEl) okEl.textContent = "¡Listo! Se abrió WhatsApp con tu mensaje";
+      if (okEl) okEl.textContent = T("¡Listo! Se abrió WhatsApp con tu mensaje");
     });
   });
 

@@ -149,8 +149,16 @@ h3 { font-size: clamp(1.35rem, 4vw, 2rem); line-height: 1.08; font-weight: 700; 
 .hdr.is-stuck.on-dark .hdr__bar { background: rgba(8,42,122,.72); box-shadow: 0 10px 34px -12px rgba(3,13,34,.6); }
 html.menu-open .hdr.is-stuck .hdr__bar { background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.brand__logo { width: 46px; height: 34px; flex: none; }
+.brand__logo { width: 84px; height: 63px; flex: none; transition: width .5s var(--ease), height .5s var(--ease); }
+.hdr.is-stuck .brand__logo { width: 64px; height: 48px; }
 .brand__name { font-family: var(--f-display); font-weight: 800; letter-spacing: .05em; font-size: 1.05rem; font-variation-settings: "opsz" 40, "wdth" 92; }
+@media (max-width: 480px) { .brand__name { display: none; } .hdr__bar { gap: 10px; } }
+
+/* Selector de idioma ES / EN */
+.lang { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid currentColor; border-radius: 999px; flex: none; }
+.lang__b { min-width: 34px; height: 32px; padding: 0 8px; border: 0; border-radius: 999px; background: transparent; color: inherit; font-family: var(--f-mono); font-size: .72rem; font-weight: 700; letter-spacing: .06em; cursor: pointer; opacity: .7; transition: background .3s, opacity .3s; }
+.lang__b:hover { opacity: 1; }
+.lang__b.is-on { background: var(--naranja); color: #0A2A86; opacity: 1; }
 .nav { display: none; }
 .hdr__cta { display: none; }
 .burger { position: relative; width: 44px; height: 44px; border: 0; background: transparent; flex: none; }
@@ -604,6 +612,7 @@ html.menu-open .hdr.is-stuck .hdr__bar { background: transparent; box-shadow: no
   .nav a:hover::after, .nav a.is-current::after { transform: scaleX(1); }
   .burger, .menu, .hdr__depth, .progress { display: none; }
   .hdr__cta { margin-left: 0; }
+  .brand__logo { width: 128px; height: 96px; }
   .gauge { display: block; position: fixed; left: 20px; top: 50%; transform: translateY(-50%); height: min(58svh, 520px); width: 76px; z-index: 40; color: var(--tinta); transition: color .4s; pointer-events: none; }
   .gauge.is-dark { color: var(--hielo); }
   .gauge__ticks { position: absolute; left: 0; top: 0; bottom: 0; width: 26px; display: flex; flex-direction: column; justify-content: space-between; }

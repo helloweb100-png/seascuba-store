@@ -156,6 +156,10 @@ setTimeout(function(){document.documentElement.classList.add('is-ready');},3200)
       <a href="#galeria">Galería</a>
       <a href="#preguntas">Preguntas</a>
     </nav>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" class="lang__b is-on" data-lang="es" lang="es" aria-pressed="true" aria-label="Español">ES</button>
+      <button type="button" class="lang__b" data-lang="en" lang="en" aria-pressed="false" aria-label="English">EN</button>
+    </div>
     <a class="btn btn--sm btn--primary hdr__cta" href="#reserva" data-wa="Hola Sea Scuba, quiero reservar mi lugar en un tour. ¿Me pueden dar informes?"><span>Reservar mi lugar</span></a>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><i></i><i></i></button>
   </div>
@@ -646,6 +650,7 @@ setTimeout(function(){document.documentElement.classList.add('is-ready');},3200)
   </div>
 </footer>
 
+<script src="i18n.js" defer></script>
 <script src="script.js" defer></script>
 </body>
 </html>
